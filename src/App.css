@@ -863,19 +863,13 @@ h2 {
 @keyframes drift { to { transform: rotate(calc(var(--tilt) * 0.6)) translateY(-6px); } }
 
 /* ---------- Gus, the mascot (Mascot.tsx) ---------- */
-/* Three layers: .gus-life places him and draws his ground shadow; .gus-body is moved every
-   frame by the spring simulation in gusBody.ts (it writes the transform and --gus-x/--gus-air);
-   the picture (.gus) pops in on every change of pose and plays that pose's reaction. */
+/* .gus-life places him and draws his ground shadow; the picture (.gus) pops in on every
+   change of pose and plays that pose's reaction. Calm on purpose: no hopping or dragging
+   until he gets proper animated loops. */
 .gus-life { position: relative; display: inline-block; }
-.gus-body {
-  display: block;
-  transform-origin: 50% 100%;
-  will-change: transform;
-  touch-action: none; /* dragging Gus must not scroll the page */
-}
-.gus-life.pokeable .gus-body { cursor: grab; -webkit-tap-highlight-color: transparent; }
-.gus-life.pokeable .gus-body:active { cursor: grabbing; }
-/* A soft shadow on the ground: follows him sideways, shrinks and fades while he is in the air. */
+.gus-body { display: block; }
+.gus-life.pokeable .gus-body { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+/* A soft shadow on the ground under his feet. */
 .gus-life::after {
   content: '';
   position: absolute;
@@ -886,8 +880,6 @@ h2 {
   border-radius: 50%;
   background: radial-gradient(closest-side, rgba(43, 36, 32, 0.3), transparent);
   z-index: -1;
-  transform: translateX(var(--gus-x, 0px)) scaleX(calc(1 - var(--gus-air, 0) * 0.5));
-  opacity: calc(1 - var(--gus-air, 0) * 0.6);
 }
 .gus {
   display: block;
