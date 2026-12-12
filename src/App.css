@@ -832,6 +832,51 @@ h2 {
 @keyframes drift { to { transform: rotate(calc(var(--tilt) * 0.6)) translateY(-6px); } }
 
 /* ---------- Gus, the mascot (Mascot.tsx) ---------- */
+/* Two layers: .gus-life (the wrapper) keeps him alive on a loop: breathing, looking around,
+   a little hop with squash and stretch, a shuffle. The picture inside (.gus) pops in on every
+   change of pose and plays that pose's reaction. Separate elements, so the two never fight
+   over transform. */
+.gus-life {
+  position: relative;
+  display: inline-block;
+  transform-origin: 50% 100%;
+  animation: gus-idle 6.4s ease-in-out var(--gus-delay, 0s) infinite;
+}
+.gus-life.pokeable { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+/* A soft shadow on the ground that shrinks while he is in the air. */
+.gus-life::after {
+  content: '';
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 1%;
+  height: 7%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(43, 36, 32, 0.28), transparent);
+  z-index: -1;
+  animation: gus-shadow 6.4s ease-in-out var(--gus-delay, 0s) infinite;
+}
+@keyframes gus-idle {
+  0%, 100% { transform: none; }
+  8% { transform: translateY(-1.5%) scale(0.98, 1.03); }
+  16% { transform: none; }
+  22% { transform: rotate(-5deg); }
+  30% { transform: rotate(-5deg) translateY(-1%); }
+  36% { transform: rotate(3deg); }
+  42% { transform: none; }
+  47% { transform: scale(1.08, 0.9); }
+  53% { transform: translateY(-16%) scale(0.94, 1.08); }
+  59% { transform: translateY(0) scale(1.1, 0.88); }
+  64% { transform: scale(0.97, 1.03); }
+  69% { transform: none; }
+  76% { transform: translateX(3%) rotate(2deg); }
+  82% { transform: translateX(-3%) rotate(-2deg); }
+  88% { transform: translateY(-1.5%) scale(0.98, 1.03); }
+}
+@keyframes gus-shadow {
+  0%, 47%, 59%, 100% { transform: none; opacity: 1; }
+  53% { transform: scaleX(0.6); opacity: 0.45; }
+}
 .gus {
   display: block;
   max-width: 100%;
@@ -843,24 +888,36 @@ h2 {
   animation: gus-pop 0.42s var(--spring) both;
 }
 @keyframes gus-pop { from { opacity: 0; transform: translateY(14%) scale(0.6); } }
-/* Standing around: a slow squashy breath. */
-.gus-breathe { animation: gus-pop 0.5s var(--spring) both, gus-breathe 3.2s ease-in-out 0.5s infinite; }
-@keyframes gus-breathe { 50% { transform: translateY(-1px) scale(0.985, 1.03); } }
+/* Each pose has its own body language when he slips into it. */
+.gus-wave { animation: gus-pop 0.3s var(--spring) both, gus-wave 0.45s ease-in-out 0.3s 3 alternate; }
+@keyframes gus-wave { from { transform: rotate(-5deg); } to { transform: rotate(6deg); } }
+.gus-smug { animation: gus-pop 0.35s var(--spring) both, gus-smug 1.2s ease-in-out 0.35s; }
+@keyframes gus-smug { 50% { transform: rotate(-4deg) scale(1.03); } }
+.gus-shout { animation: gus-pop 0.28s var(--spring) both, gus-yell 0.16s ease-in-out 0.28s 4 alternate; }
+@keyframes gus-yell { from { transform: rotate(-4deg) scale(1.04); } to { transform: rotate(4deg) scale(1.04); } }
+.gus-shocked { animation: gus-pop 0.3s var(--spring) both, gus-jump 0.4s var(--spring) 0.3s; }
+@keyframes gus-jump { 40% { transform: translateY(-12px) scale(0.95, 1.06); } }
+/* Poked: squawks, leaps and spins. */
+.gus.gus-poked { animation: gus-poke 0.8s var(--spring) both; }
+@keyframes gus-poke {
+  0% { transform: scale(1.12, 0.86); }
+  35% { transform: translateY(-30%) rotate(-14deg) scale(0.92, 1.1); }
+  60% { transform: translateY(-8%) rotate(10deg); }
+  80% { transform: translateY(0) scale(1.08, 0.92); }
+  100% { transform: none; }
+}
 /* Intro: drops in from the sky, lands with a squash, then waves. */
-.gus-intro { animation: gus-drop 0.75s var(--spring) both 0.1s, gus-wave 0.5s ease-in-out 1.05s 3 alternate; }
+.gus-intro .gus { animation: gus-drop 0.75s var(--spring) both 0.1s, gus-wave 0.5s ease-in-out 1.05s 3 alternate; }
+.gus-intro { animation-delay: 2.5s; }
+.gus-intro::after { animation-delay: 2.5s; }
 @keyframes gus-drop {
   0% { opacity: 0; transform: translateY(-70vh); }
   60% { opacity: 1; transform: translateY(0) scale(1.12, 0.86); }
   80% { transform: translateY(-4%) scale(0.96, 1.05); }
 }
-@keyframes gus-wave { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
 /* Phrase card: perched on the sheet's top edge, reacting to the voice. */
-.gus-card { position: absolute; top: -92px; left: 12px; height: 112px; width: auto; }
-.gus-card.gus-shout { animation: gus-pop 0.28s var(--spring) both, gus-yell 0.16s ease-in-out 0.28s 4 alternate; }
-@keyframes gus-yell { from { transform: rotate(-4deg) scale(1.04); } to { transform: rotate(4deg) scale(1.04); } }
-.gus-card.gus-wave { animation: gus-pop 0.3s var(--spring) both, gus-wave 0.45s ease-in-out 0.3s 2 alternate; }
-.gus-card.gus-shocked { animation: gus-pop 0.3s var(--spring) both, gus-jump 0.4s var(--spring) 0.3s; }
-@keyframes gus-jump { 40% { transform: translateY(-12px) scale(0.95, 1.06); } }
+.gus-card { position: absolute; top: -92px; left: 12px; }
+.gus-card .gus { height: 112px; width: auto; }
 .pw-logo .gus { height: 124px; width: auto; }
 .empty .gus { height: 150px; width: auto; }
 @media (max-height: 820px) { .pw-logo .gus { height: 82px; } }

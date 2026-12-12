@@ -60,7 +60,7 @@ export function Intro({ tagline, onDone }: { tagline: string; onDone: () => void
         </span>
       ))}
       <div className="intro-center">
-        <Gus pose="wave" height={210} className="gus-intro" />
+        <Gus pose="wave" height={210} className="gus-intro" pokeable={false} />
         <h1 className="intro-title">
           <span className="w1">Rude</span> <em className="w2">tourist.</em>
         </h1>

@@ -752,7 +752,7 @@ function Setup({ initial, skin, onSkin, onDone }: {
     <div className="app setup">
       <div className="masthead">
         <div className="logo">
-          <Gus pose="idle" height={150} className="gus-breathe" />
+          <Gus pose="idle" height={150} quirks={['wave', 'smug']} />
         </div>
         <p className="eyebrow">Phrasebook · Nº 1</p>
         <h1>Rude <em>tourist.</em></h1>
@@ -810,7 +810,7 @@ function Board({ settings, onOpen, onLibrary }: { settings: Settings; onOpen: (p
   if (phrases.length === 0) {
     return (
       <div className="empty">
-        <Gus pose="shocked" height={150} />
+        <Gus pose="shocked" height={150} quirks={['smug']} />
         <p>{t.empty}</p>
         <button className="primary" onClick={onLibrary}>{t.library}</button>
       </div>
@@ -1007,7 +1007,7 @@ function PhraseCard({ phrase, settings, onLocked, onVoice, onClose }: {
             </span>
           ))}
         </div>
-        <Gus pose={gus} height={112} className="gus-card" />
+        <Gus pose={gus} height={112} className="gus-card" quirks={gus === 'idle' ? ['smug', 'wave'] : undefined} />
         <button className="close" onClick={onClose} aria-label="Close">×</button>
         <p className="card-home"><Flag lang={settings.home} size={18} /> {phrase.text[settings.home]}</p>
         <p className="card-target" lang={LANGS[target].locale} aria-label={phrase.text[target]}>
