@@ -1,7 +1,7 @@
-import { useState, type ReactNode } from 'react'
+import { useState } from 'react'
 import { Flag } from './Flag'
 import { tap, tick } from './haptics'
-import { useEscapeLayer } from './layers'
+import { BottomSheet } from './Sheet'
 import type { Lang } from './phrases'
 
 // A dropdown that opens as a bottom sheet: flags and names, easy to thumb through on a phone.
@@ -23,7 +23,9 @@ export function LangSelect<L extends Lang>({ label, value, options, nameOf, plac
         <span className="select-chevron" aria-hidden="true">▾</span>
       </button>
       {open && (
-        <Sheet label={label} onClose={() => setOpen(false)}>
+        <BottomSheet className="sheet" label={label} onClose={() => setOpen(false)} handle=".grabber, .sheet-title">
+          {(close) => (<>
+          <p className="sheet-title">{label}</p>
           <ul className="sheet-list" role="listbox" aria-label={label}>
             {options.map((l) => (
               <li key={l}>
@@ -34,7 +36,7 @@ export function LangSelect<L extends Lang>({ label, value, options, nameOf, plac
                   onClick={() => {
                     tick()
                     onChange(l)
-                    setOpen(false)
+                    close()
                   }}
                 >
                   <Flag lang={l} size={28} />
@@ -44,21 +46,9 @@ export function LangSelect<L extends Lang>({ label, value, options, nameOf, plac
               </li>
             ))}
           </ul>
-        </Sheet>
+          </>)}
+        </BottomSheet>
       )}
     </>
-  )
-}
-
-// The open list: a bottom sheet that is its own Escape layer.
-function Sheet({ label, onClose, children }: { label: string; onClose: () => void; children: ReactNode }) {
-  useEscapeLayer(onClose)
-  return (
-    <div className="overlay" onClick={onClose}>
-      <div className="sheet" role="dialog" aria-modal="true" aria-label={label} onClick={(e) => e.stopPropagation()}>
-        <p className="sheet-title">{label}</p>
-        {children}
-      </div>
-    </div>
   )
 }

@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from 'react'
 import { tap, tick } from './haptics'
-import { useEscapeLayer } from './layers'
+import { useDismiss } from './Sheet'
 import { Gus } from './Mascot'
 import { LANGS, PHRASES, type HomeLang } from './phrases'
 import type { Plan } from './pro'
@@ -258,11 +258,17 @@ export function Paywall({ home, onClose }: { home: HomeLang; onClose: () => void
   const [plan, setPlan] = useState<Plan>('year')
   const [tapped, setTapped] = useState(false)
 
-  useEscapeLayer(onClose)
+  const { closing, close, finish } = useDismiss(onClose)
 
   return (
-    <div className="paywall" role="dialog" aria-modal="true" aria-label={t.headline}>
-      <button className="close" onClick={onClose} aria-label={t.close}>×</button>
+    <div
+      className={`paywall${closing ? ' closing' : ''}`}
+      role="dialog"
+      aria-modal="true"
+      aria-label={t.headline}
+      onTransitionEnd={(e) => closing && e.target === e.currentTarget && finish()}
+    >
+      <button className="close" onClick={close} aria-label={t.close}>×</button>
       <div className="pw-inner">
         <div className="pw-logo"><Gus pose="smug" height={124} quirks={['wave']} /></div>
         <h1 className="pw-title">{t.headline}</h1>

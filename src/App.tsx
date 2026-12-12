@@ -2,10 +2,10 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Flag } from './Flag'
 import { nope, punch, tap, thump, tick, yourTurn } from './haptics'
 import { Intro } from './Intro'
-import { useEscapeLayer } from './layers'
 import { LangSelect } from './LangSelect'
 import { Gus, preloadGus, type Pose } from './Mascot'
 import { Paywall } from './Paywall'
+import { BottomSheet } from './Sheet'
 import { IS_PRO, isLocked, markPaywallSeen, paywallSeenThisOpen } from './pro'
 import {
   CATEGORIES, DEFAULT_BOARD, HOME_LANGS, LANGS, MAX_BOARD, PHRASES, PHRASE_BY_ID, pronFor,
@@ -680,15 +680,14 @@ function LookSheet({ title, home, skin, onSkin, onClose }: {
   onSkin: (s: Skin) => void
   onClose: () => void
 }) {
-  useEscapeLayer(onClose)
   return (
-    <div className="overlay" onClick={onClose}>
-      <div className="card" role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}>
-        <button className="close" onClick={onClose} aria-label="Close">×</button>
+    <BottomSheet className="card" label={title} onClose={onClose}>
+      {(close) => (<>
+        <button className="close" onClick={close} aria-label="Close">×</button>
         <h2>{title}</h2>
         <SkinPicker home={home} skin={skin} onSkin={onSkin} />
-      </div>
-    </div>
+      </>)}
+    </BottomSheet>
   )
 }
 
@@ -995,11 +994,9 @@ function PhraseCard({ phrase, settings, onLocked, onVoice, onClose }: {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phrase.id, target])
 
-  useEscapeLayer(onClose)
-
   return (
-    <div className="overlay" onClick={onClose}>
-      <div className="card" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
+    <BottomSheet className="card" label={phrase.text[settings.home]} onClose={onClose} onClosing={stopSpeaking}>
+      {(close) => (<>
         <div className="burst" aria-hidden="true">
           {BURST[phrase.cat].map((sym, i) => (
             <span key={i} style={style({ '--a': `${(360 / BURST[phrase.cat].length) * i - 90}deg`, '--i': i })}>
@@ -1008,7 +1005,7 @@ function PhraseCard({ phrase, settings, onLocked, onVoice, onClose }: {
           ))}
         </div>
         <Gus pose={gus} height={112} className="gus-card" quirks={gus === 'idle' ? ['smug', 'wave'] : undefined} />
-        <button className="close" onClick={onClose} aria-label="Close">×</button>
+        <button className="close" onClick={close} aria-label="Close">×</button>
         <p className="card-home"><Flag lang={settings.home} size={18} /> {phrase.text[settings.home]}</p>
         <p className="card-target" lang={LANGS[target].locale} aria-label={phrase.text[target]}>
           {words.map((w, i) => (
@@ -1071,7 +1068,7 @@ function PhraseCard({ phrase, settings, onLocked, onVoice, onClose }: {
             </>
           )}
         </button>
-      </div>
-    </div>
+      </>)}
+    </BottomSheet>
   )
 }

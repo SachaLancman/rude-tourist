@@ -14,6 +14,10 @@
   --hard: #2b2420; /* sticker outline and offset shadow, as on the logo */
   --shadow: 0 1px 0 rgba(43, 36, 32, 0.06), 0 8px 24px -12px rgba(43, 36, 32, 0.25);
   --spring: cubic-bezier(0.3, 1.6, 0.5, 1);
+  /* Strong curves for UI motion (Emil Kowalski): entrances, on-screen moves, iOS-like sheets */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --font-display: 'Fraunces Variable', Georgia, serif;
   --display-case: none;
   --logo-bubble: #d9774f;
@@ -241,7 +245,6 @@ h2 {
   padding: 18px 12px calc(12px + env(safe-area-inset-bottom, 0px));
   background: var(--paper);
   border-radius: 28px 28px 0 0;
-  animation: rise 0.32s var(--spring);
 }
 .sheet-title {
   margin: 0 10px 10px;
@@ -301,8 +304,11 @@ h2 {
   overflow-y: auto;
   background: var(--paper);
   padding: calc(16px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
-  animation: rise 0.35s var(--spring);
+  /* Transitions, not keyframes: closing while it is still opening reverses smoothly (Sheet.tsx). */
+  transition: transform 0.45s var(--ease-drawer), opacity 0.3s var(--ease-out);
 }
+@starting-style { .paywall { transform: translateY(6%); opacity: 0; } }
+.paywall.closing { transform: translateY(100%); pointer-events: none; transition-duration: 0.3s, 0.3s; }
 .paywall .close { top: calc(10px + env(safe-area-inset-top, 0px)); right: 12px; }
 .pw-inner { max-width: 440px; min-height: 100%; margin: 0 auto; display: flex; flex-direction: column; justify-content: center; gap: 16px; padding-top: 20px; }
 .pw-logo { display: flex; justify-content: center; transform: rotate(-4deg); }
@@ -314,7 +320,7 @@ h2 {
 }
 .pw-sub { margin: -6px 0 0; text-align: center; color: var(--ink-soft); font-size: 17px; line-height: 1.35; font-style: italic; text-wrap: balance; }
 .pw-checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-.pw-checks li { display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 500; animation: row-in 0.35s ease both; animation-delay: calc(0.15s + var(--i) * 70ms); }
+.pw-checks li { display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 500; animation: row-in 0.35s var(--ease-out) both; animation-delay: calc(0.15s + var(--i) * 70ms); }
 .pw-tick {
   flex: none;
   width: 26px;
@@ -494,10 +500,13 @@ h2 {
   transform: rotate(var(--tilt, 0deg));
   transition: transform 0.18s var(--spring), box-shadow 0.18s ease;
   animation: tile-in 0.5s var(--spring) backwards; /* not "both": would pin transform and kill hover/press */
-  animation-delay: calc(var(--i, 0) * 55ms);
+  animation-delay: calc(min(var(--i, 0), 8) * 55ms); /* capped: a full board still lands in ~0.9s */
 }
-.tile:hover { transform: rotate(0deg) translateY(-3px); box-shadow: 6px 8px 0 var(--hard); }
 .tile:active { transform: rotate(0deg) translate(3px, 4px) scale(0.97); box-shadow: 1px 1px 0 var(--hard); transition-duration: 0.06s; }
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover { transform: rotate(0deg) translateY(-3px); box-shadow: 6px 8px 0 var(--hard); }
+  .tile:hover:active { transform: rotate(0deg) translate(3px, 4px) scale(0.97); box-shadow: 1px 1px 0 var(--hard); }
+}
 .tile-text { font-size: 18px; line-height: 1.15; font-weight: 600; }
 .tile-target { font-size: 13px; font-style: italic; line-height: 1.2; opacity: 0.72; }
 .tile-mark {
@@ -566,12 +575,37 @@ h2 {
   position: fixed;
   inset: 0;
   z-index: 10;
-  background: rgba(43, 36, 32, 0.45);
+  /* --dim is set while a sheet is dragged down, so the dim lightens with it */
+  background: rgb(43 36 32 / calc(0.45 * var(--dim, 1)));
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  animation: fade 0.15s ease;
+  transition: background-color 0.4s var(--ease-out);
 }
+@starting-style { .overlay { background-color: rgb(43 36 32 / 0); } }
+.overlay.closing { --dim: 0; pointer-events: none; transition-duration: 0.28s; }
+/* Sheets slide up from the bottom edge and back down (Sheet.tsx closes them, drags them) */
+.overlay > .card,
+.overlay > .sheet {
+  touch-action: none;
+  transition: transform 0.45s var(--ease-drawer);
+}
+.overlay > .sheet .sheet-list { touch-action: pan-y; }
+@starting-style { .overlay > .card, .overlay > .sheet { transform: translateY(100%); } }
+.overlay.closing > .card,
+.overlay.closing > .sheet { transform: translateY(100%); transition-duration: 0.28s; }
+.grabber {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 40px;
+  height: 5px;
+  margin-left: -20px;
+  border-radius: 3px;
+  background: currentColor;
+  opacity: 0.18;
+}
+.sheet { position: relative; }
 .card {
   position: relative;
   width: 100%;
@@ -582,7 +616,6 @@ h2 {
   display: flex;
   flex-direction: column;
   gap: 18px;
-  animation: rise 0.22s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 .close {
   position: absolute;
@@ -691,7 +724,6 @@ h2 {
 .practice-dots i.done { background: var(--terracotta); border-color: var(--terracotta); }
 
 @keyframes fade { from { opacity: 0; } }
-@keyframes rise { from { transform: translateY(40px); opacity: 0; } }
 
 /* ---------- Life: motion and small delights ---------- */
 
@@ -724,7 +756,7 @@ h2 {
 @keyframes tile-in {
   from { opacity: 0; transform: translateY(22px) scale(0.8) rotate(calc(var(--tilt, 0deg) * 4)); }
 }
-.library li { animation: row-in 0.35s ease both; animation-delay: calc(var(--i, 0) * 30ms); }
+.library li { animation: row-in 0.35s var(--ease-out) both; animation-delay: calc(min(var(--i, 0), 10) * 30ms); }
 @keyframes row-in { from { opacity: 0; transform: translateX(-12px); } }
 .lib-btn { transition: transform 0.15s var(--spring); }
 .lib-btn:active { transform: scale(0.85); }
@@ -732,7 +764,6 @@ h2 {
 @keyframes stamp { 0% { transform: scale(0.5) rotate(-30deg); } 60% { transform: scale(1.2) rotate(8deg); } }
 
 /* Phrase card: symbol burst, words dropping in, sound bars while it talks */
-.card { animation: rise 0.32s var(--spring); }
 .burst { position: absolute; top: 0; left: 50%; width: 0; height: 0; pointer-events: none; }
 .burst span {
   position: absolute;
@@ -753,12 +784,12 @@ h2 {
 @keyframes word-in { from { opacity: 0; transform: translateY(0.5em) rotate(-6deg) scale(0.8); } }
 .say { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
 .bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 16px; }
-.bars i { width: 3px; height: 30%; border-radius: 2px; background: currentColor; transition: height 0.2s; }
+.bars i { width: 3px; height: 100%; border-radius: 2px; background: currentColor; transform: scaleY(0.3); transform-origin: 50% 100%; transition: transform 0.2s var(--ease-out); }
 .say.speaking .bars i { animation: bar 0.5s ease-in-out infinite alternate; }
 .say.speaking .bars i:nth-child(2) { animation-delay: -0.15s; }
 .say.speaking .bars i:nth-child(3) { animation-delay: -0.3s; }
 .say.speaking .bars i:nth-child(4) { animation-delay: -0.42s; }
-@keyframes bar { from { height: 25%; } to { height: 100%; } }
+@keyframes bar { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
 
 /* Logo parts (shared by setup and intro) */
 .logo-mark .lg-bubble, .logo-mark .lg-sym, .logo-mark .lg-tag { transform-box: fill-box; }
@@ -778,7 +809,7 @@ h2 {
   background: var(--paper);
   cursor: pointer;
 }
-.intro.leaving { animation: intro-out 0.5s cubic-bezier(0.7, 0, 0.3, 1) forwards; }
+.intro.leaving { animation: intro-out 0.5s var(--ease-in-out) forwards; }
 @keyframes intro-out { to { transform: translateY(-100%); border-radius: 0 0 48px 48px; } }
 .intro-center { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .intro-title { margin-top: 14px; font-size: clamp(52px, 16vw, 84px); }
@@ -800,8 +831,8 @@ h2 {
 .logo-anim .lg-star { animation: sym-in 0.35s var(--spring) both 0.7s; }
 .logo-anim .lg-bang { animation: sym-in 0.35s var(--spring) both 0.85s; }
 .logo-anim .lg-tag { animation: tag-in 0.5s var(--spring) both 0.35s, tag-swing 1.2s ease-in-out 0.85s infinite alternate; }
-@keyframes bubble-in { from { opacity: 0; transform: scale(0) rotate(-25deg); } }
-@keyframes sym-in { from { opacity: 0; transform: scale(0) rotate(40deg); } }
+@keyframes bubble-in { from { opacity: 0; transform: scale(0.4) rotate(-25deg); } }
+@keyframes sym-in { from { opacity: 0; transform: scale(0.4) rotate(40deg); } }
 @keyframes tag-in { from { opacity: 0; transform: rotate(-70deg) scale(0.4); } }
 @keyframes swear {
   20% { transform: rotate(-7deg) scale(1.04); }
@@ -895,6 +926,14 @@ h2 {
 @media (max-height: 820px) { .pw-logo .gus { height: 82px; } }
 @media (max-height: 680px) { .pw-logo .gus { height: 56px; } }
 
+/* Reduced motion: gentler, not zero. Nothing moves or bounces; colors and fades still ease,
+   and sheets/paywall fade in place instead of sliding. */
 @media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; transition: none !important; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition-property: opacity, color, background-color, border-color, box-shadow !important;
+  }
+  .overlay > .card, .overlay > .sheet, .paywall { transform: none !important; transition: opacity 0.2s ease !important; }
+  .overlay.closing > .card, .overlay.closing > .sheet, .paywall.closing { opacity: 0; }
+  @starting-style { .overlay > .card, .overlay > .sheet, .paywall { opacity: 0; } }
 }
