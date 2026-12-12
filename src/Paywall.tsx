@@ -14,7 +14,7 @@ const COPY = {
   en: {
     headline: 'Swear like a local.',
     sub: `Every insult and every survival line, in ${LANG_COUNT} languages, spoken by a real voice.`,
-    checks: [`All ${INSULTS} insults, in ${LANG_COUNT} languages`, 'Taxi, Restaurant & Nightlife packs', 'Practice mode: half speed, time to repeat', 'Every new pack we add'],
+    checks: [`All ${INSULTS} insults, in ${LANG_COUNT} languages`, 'Taxi, Restaurant & Nightlife packs', 'Practice mode: half speed, time to repeat', 'Pick your local: more voices, every new pack'],
     trip: { name: 'Trip Pass', price: '$2.99', per: '/ week', note: 'Perfect for one trip' },
     year: { name: 'Yearly', price: '$29.99', per: '/ year', note: 'Only $0.58/week · 3 days free' },
     life: { name: 'Lifetime', price: '$49.99', per: 'once', note: 'Pay once, keep it forever' },
@@ -30,7 +30,7 @@ const COPY = {
   fr: {
     headline: 'Jure comme un local.',
     sub: `Toutes les insultes et toutes les phrases de survie, en ${LANG_COUNT} langues, avec une vraie voix.`,
-    checks: [`Les ${INSULTS} insultes, en ${LANG_COUNT} langues`, 'Packs Taxi, Restaurant et Soirée', 'Entraînement : demi-vitesse, le temps de répéter', 'Chaque nouveau pack'],
+    checks: [`Les ${INSULTS} insultes, en ${LANG_COUNT} langues`, 'Packs Taxi, Restaurant et Soirée', 'Entraînement : demi-vitesse, le temps de répéter', 'Choisis ton local : plus de voix, chaque nouveau pack'],
     trip: { name: 'Pass Voyage', price: '2,99 $', per: '/ semaine', note: 'Parfait pour un voyage' },
     year: { name: 'Annuel', price: '29,99 $', per: '/ an', note: 'Seulement 0,58 $/semaine · 3 jours offerts' },
     life: { name: 'À vie', price: '49,99 $', per: 'une fois', note: 'Payé une fois, à toi pour toujours' },
@@ -46,7 +46,7 @@ const COPY = {
   es: {
     headline: 'Insulta como un local.',
     sub: `Todos los insultos y todas las frases de supervivencia, en ${LANG_COUNT} idiomas, con una voz real.`,
-    checks: [`Los ${INSULTS} insultos, en ${LANG_COUNT} idiomas`, 'Packs Taxi, Restaurante y Fiesta', 'Modo práctica: a media velocidad, con tiempo para repetir', 'Cada nuevo pack'],
+    checks: [`Los ${INSULTS} insultos, en ${LANG_COUNT} idiomas`, 'Packs Taxi, Restaurante y Fiesta', 'Modo práctica: a media velocidad, con tiempo para repetir', 'Elige a tu local: más voces y cada nuevo pack'],
     trip: { name: 'Pase de viaje', price: '2,99 $', per: '/ semana', note: 'Perfecto para un viaje' },
     year: { name: 'Anual', price: '29,99 $', per: '/ año', note: 'Solo 0,58 $/semana · 3 días gratis' },
     life: { name: 'De por vida', price: '49,99 $', per: 'un pago', note: 'Pagas una vez, para siempre' },
@@ -62,7 +62,7 @@ const COPY = {
   de: {
     headline: 'Fluch wie ein Einheimischer.',
     sub: `Jede Beleidigung und jeder Überlebenssatz, in ${LANG_COUNT} Sprachen, mit echter Stimme.`,
-    checks: [`Alle ${INSULTS} Beleidigungen, in ${LANG_COUNT} Sprachen`, 'Pakete Taxi, Restaurant und Nachtleben', 'Übungsmodus: halbes Tempo, Zeit zum Nachsprechen', 'Jedes neue Paket'],
+    checks: [`Alle ${INSULTS} Beleidigungen, in ${LANG_COUNT} Sprachen`, 'Pakete Taxi, Restaurant und Nachtleben', 'Übungsmodus: halbes Tempo, Zeit zum Nachsprechen', 'Such dir deinen Local aus: mehr Stimmen, jedes neue Paket'],
     trip: { name: 'Reisepass', price: '2,99 $', per: '/ Woche', note: 'Perfekt für eine Reise' },
     year: { name: 'Jährlich', price: '29,99 $', per: '/ Jahr', note: 'Nur 0,58 $/Woche · 3 Tage gratis' },
     life: { name: 'Lebenslang', price: '49,99 $', per: 'einmalig', note: 'Einmal zahlen, für immer behalten' },
@@ -78,7 +78,7 @@ const COPY = {
   it: {
     headline: 'Impreca come un locale.',
     sub: `Ogni insulto e ogni frase di sopravvivenza, in ${LANG_COUNT} lingue, con una voce vera.`,
-    checks: [`Tutti i ${INSULTS} insulti, in ${LANG_COUNT} lingue`, 'Pacchetti Taxi, Ristorante e Vita notturna', 'Modalità esercizio: metà velocità, tempo per ripetere', 'Ogni nuovo pacchetto'],
+    checks: [`Tutti i ${INSULTS} insulti, in ${LANG_COUNT} lingue`, 'Pacchetti Taxi, Ristorante e Vita notturna', 'Modalità esercizio: metà velocità, tempo per ripetere', 'Scegli il tuo local: più voci, ogni nuovo pacchetto'],
     trip: { name: 'Pass Viaggio', price: '2,99 $', per: '/ settimana', note: 'Perfetto per un viaggio' },
     year: { name: 'Annuale', price: '29,99 $', per: '/ anno', note: 'Solo 0,58 $/settimana · 3 giorni gratis' },
     life: { name: 'A vita', price: '49,99 $', per: 'una volta', note: 'Paghi una volta, tuo per sempre' },
@@ -94,7 +94,7 @@ const COPY = {
   pt: {
     headline: 'Xingue como um local.',
     sub: `Todos os insultos e todas as frases de sobrevivência, em ${LANG_COUNT} idiomas, com voz de verdade.`,
-    checks: [`Os ${INSULTS} insultos, em ${LANG_COUNT} idiomas`, 'Pacotes Táxi, Restaurante e Balada', 'Modo prática: meia velocidade, tempo para repetir', 'Cada pacote novo'],
+    checks: [`Os ${INSULTS} insultos, em ${LANG_COUNT} idiomas`, 'Pacotes Táxi, Restaurante e Balada', 'Modo prática: meia velocidade, tempo para repetir', 'Escolha seu local: mais vozes e cada pacote novo'],
     trip: { name: 'Passe de Viagem', price: 'US$ 2,99', per: '/ semana', note: 'Perfeito para uma viagem' },
     year: { name: 'Anual', price: 'US$ 29,99', per: '/ ano', note: 'Só US$ 0,58/semana · 3 dias grátis' },
     life: { name: 'Vitalício', price: 'US$ 49,99', per: 'uma vez', note: 'Pague uma vez, use para sempre' },
@@ -110,7 +110,7 @@ const COPY = {
   nl: {
     headline: 'Scheld als een local.',
     sub: `Elk scheldwoord en elke overlevingszin, in ${LANG_COUNT} talen, met een echte stem.`,
-    checks: [`Alle ${INSULTS} scheldwoorden, in ${LANG_COUNT} talen`, 'Pakketten Taxi, Restaurant en Uitgaan', 'Oefenmodus: half tempo, tijd om na te zeggen', 'Elk nieuw pakket'],
+    checks: [`Alle ${INSULTS} scheldwoorden, in ${LANG_COUNT} talen`, 'Pakketten Taxi, Restaurant en Uitgaan', 'Oefenmodus: half tempo, tijd om na te zeggen', 'Kies je local: meer stemmen, elk nieuw pakket'],
     trip: { name: 'Reispas', price: '$ 2,99', per: '/ week', note: 'Perfect voor één reis' },
     year: { name: 'Jaarlijks', price: '$ 29,99', per: '/ jaar', note: 'Maar $ 0,58/week · 3 dagen gratis' },
     life: { name: 'Levenslang', price: '$ 49,99', per: 'eenmalig', note: 'Eén keer betalen, voor altijd' },
@@ -126,7 +126,7 @@ const COPY = {
   pl: {
     headline: 'Klnij jak miejscowy.',
     sub: `Każda obelga i każdy zwrot na przetrwanie, w ${LANG_COUNT} językach, prawdziwym głosem.`,
-    checks: [`Wszystkie obelgi (${INSULTS}), w ${LANG_COUNT} językach`, 'Pakiety Taksówka, Restauracja i Imprezy', 'Tryb ćwiczeń: pół prędkości, czas na powtórkę', 'Każdy nowy pakiet'],
+    checks: [`Wszystkie obelgi (${INSULTS}), w ${LANG_COUNT} językach`, 'Pakiety Taksówka, Restauracja i Imprezy', 'Tryb ćwiczeń: pół prędkości, czas na powtórkę', 'Wybierz swojego lokalsa: więcej głosów, każdy nowy pakiet'],
     trip: { name: 'Karnet na wyjazd', price: '2,99 $', per: '/ tydzień', note: 'Idealny na jedną podróż' },
     year: { name: 'Roczny', price: '29,99 $', per: '/ rok', note: 'Tylko 0,58 $/tydzień · 3 dni za darmo' },
     life: { name: 'Dożywotni', price: '49,99 $', per: 'jednorazowo', note: 'Płacisz raz, masz na zawsze' },
@@ -142,7 +142,7 @@ const COPY = {
   tr: {
     headline: 'Yerel gibi küfret.',
     sub: `Tüm hakaretler ve hayatta kalma ifadeleri, ${LANG_COUNT} dilde, gerçek sesle.`,
-    checks: [`${INSULTS} hakaretin hepsi, ${LANG_COUNT} dilde`, 'Taksi, Restoran ve Gece hayatı paketleri', 'Alıştırma modu: yarım hız, tekrar etmeye zaman', 'Her yeni paket'],
+    checks: [`${INSULTS} hakaretin hepsi, ${LANG_COUNT} dilde`, 'Taksi, Restoran ve Gece hayatı paketleri', 'Alıştırma modu: yarım hız, tekrar etmeye zaman', 'Yerlini seç: daha fazla ses, her yeni paket'],
     trip: { name: 'Seyahat Pası', price: '2,99 $', per: '/ hafta', note: 'Tek bir seyahat için ideal' },
     year: { name: 'Yıllık', price: '29,99 $', per: '/ yıl', note: 'Haftada sadece 0,58 $ · 3 gün ücretsiz' },
     life: { name: 'Ömür boyu', price: '49,99 $', per: 'tek sefer', note: 'Bir kez öde, sonsuza dek senin' },
@@ -158,7 +158,7 @@ const COPY = {
   el: {
     headline: 'Βρίσε σαν ντόπιος.',
     sub: `Κάθε βρισιά και κάθε φράση επιβίωσης, σε ${LANG_COUNT} γλώσσες, με αληθινή φωνή.`,
-    checks: [`Και οι ${INSULTS} βρισιές, σε ${LANG_COUNT} γλώσσες`, 'Πακέτα Ταξί, Εστιατόριο και Νυχτερινή ζωή', 'Εξάσκηση: μισή ταχύτητα, χρόνος για επανάληψη', 'Κάθε νέο πακέτο'],
+    checks: [`Και οι ${INSULTS} βρισιές, σε ${LANG_COUNT} γλώσσες`, 'Πακέτα Ταξί, Εστιατόριο και Νυχτερινή ζωή', 'Εξάσκηση: μισή ταχύτητα, χρόνος για επανάληψη', 'Διάλεξε ντόπιο: περισσότερες φωνές, κάθε νέο πακέτο'],
     trip: { name: 'Πάσο Ταξιδιού', price: '2,99 $', per: '/ εβδομάδα', note: 'Ιδανικό για ένα ταξίδι' },
     year: { name: 'Ετήσιο', price: '29,99 $', per: '/ χρόνο', note: 'Μόνο 0,58 $/εβδομάδα · 3 μέρες δωρεάν' },
     life: { name: "Εφ' όρου ζωής", price: '49,99 $', per: 'μία φορά', note: 'Πληρώνεις μία φορά, για πάντα' },
@@ -174,7 +174,7 @@ const COPY = {
   ja: {
     headline: '地元っ子みたいに悪態をつこう。',
     sub: `全部の悪口とサバイバルフレーズを${LANG_COUNT}言語で、本物の声で。`,
-    checks: [`悪口${INSULTS}個すべて、${LANG_COUNT}言語`, 'タクシー・レストラン・ナイトライフパック', '練習モード：半分の速さで、くり返す時間つき', '今後の新パックすべて'],
+    checks: [`悪口${INSULTS}個すべて、${LANG_COUNT}言語`, 'タクシー・レストラン・ナイトライフパック', '練習モード：半分の速さで、くり返す時間つき', '声を選べる＋今後の新パック'],
     trip: { name: 'トリップパス', price: '$2.99', per: '/ 週', note: '1回の旅行にぴったり' },
     year: { name: '年額', price: '$29.99', per: '/ 年', note: '週あたりわずか$0.58 · 3日間無料' },
     life: { name: '買い切り', price: '$49.99', per: '1回のみ', note: '一度払えばずっと使える' },
@@ -190,7 +190,7 @@ const COPY = {
   zh: {
     headline: '像当地人一样骂人。',
     sub: `所有骂人话和生存短语，${LANG_COUNT}种语言，真人语音。`,
-    checks: [`全部${INSULTS}句骂人话，${LANG_COUNT}种语言`, '出租车、餐厅和夜生活短语包', '跟读模式：半速播放，留时间跟读', '以后的每个新短语包'],
+    checks: [`全部${INSULTS}句骂人话，${LANG_COUNT}种语言`, '出租车、餐厅和夜生活短语包', '跟读模式：半速播放，留时间跟读', '选你的本地人：更多声音，以后的每个新短语包'],
     trip: { name: '旅行通行证', price: '$2.99', per: '/ 周', note: '一次旅行刚刚好' },
     year: { name: '年度', price: '$29.99', per: '/ 年', note: '每周仅$0.58 · 免费试用3天' },
     life: { name: '终身', price: '$49.99', per: '一次性', note: '一次付费，永久使用' },
@@ -206,7 +206,7 @@ const COPY = {
   ko: {
     headline: '현지인처럼 욕해요.',
     sub: `모든 욕과 생존 표현을 ${LANG_COUNT}개 언어로, 진짜 목소리로.`,
-    checks: [`욕 ${INSULTS}개 전부, ${LANG_COUNT}개 언어`, '택시·식당·나이트라이프 팩', '따라 하기 모드: 절반 속도, 따라 할 시간', '앞으로 나올 모든 새 팩'],
+    checks: [`욕 ${INSULTS}개 전부, ${LANG_COUNT}개 언어`, '택시·식당·나이트라이프 팩', '따라 하기 모드: 절반 속도, 따라 할 시간', '현지인 고르기: 더 많은 목소리와 모든 새 팩'],
     trip: { name: '여행 패스', price: '$2.99', per: '/ 주', note: '여행 한 번에 딱' },
     year: { name: '연간', price: '$29.99', per: '/ 년', note: '주당 $0.58 · 3일 무료' },
     life: { name: '평생', price: '$49.99', per: '1회 결제', note: '한 번 결제로 평생 사용' },
@@ -222,7 +222,7 @@ const COPY = {
   th: {
     headline: 'ด่าให้เหมือนคนท้องถิ่น',
     sub: `คำด่าและวลีเอาตัวรอดทั้งหมด ${LANG_COUNT} ภาษา ด้วยเสียงจริง`,
-    checks: [`คำด่าครบ ${INSULTS} คำ ใน ${LANG_COUNT} ภาษา`, 'แพ็กแท็กซี่ ร้านอาหาร และชีวิตกลางคืน', 'โหมดฝึกพูด: ความเร็วครึ่งเดียว มีเวลาพูดตาม', 'ทุกแพ็กใหม่ในอนาคต'],
+    checks: [`คำด่าครบ ${INSULTS} คำ ใน ${LANG_COUNT} ภาษา`, 'แพ็กแท็กซี่ ร้านอาหาร และชีวิตกลางคืน', 'โหมดฝึกพูด: ความเร็วครึ่งเดียว มีเวลาพูดตาม', 'เลือกคนพูดได้: เสียงเพิ่ม และทุกแพ็กใหม่'],
     trip: { name: 'พาสทริป', price: '$2.99', per: '/ สัปดาห์', note: 'เหมาะกับหนึ่งทริป' },
     year: { name: 'รายปี', price: '$29.99', per: '/ ปี', note: 'แค่ $0.58/สัปดาห์ · ฟรี 3 วัน' },
     life: { name: 'ตลอดชีพ', price: '$49.99', per: 'ครั้งเดียว', note: 'จ่ายครั้งเดียว ใช้ได้ตลอดไป' },
@@ -238,7 +238,7 @@ const COPY = {
   id: {
     headline: 'Maki kayak orang lokal.',
     sub: `Semua makian dan frasa bertahan hidup, dalam ${LANG_COUNT} bahasa, dengan suara asli.`,
-    checks: [`Semua ${INSULTS} makian, dalam ${LANG_COUNT} bahasa`, 'Paket Taksi, Restoran, dan Hiburan malam', 'Mode latihan: setengah kecepatan, ada waktu mengulang', 'Setiap paket baru'],
+    checks: [`Semua ${INSULTS} makian, dalam ${LANG_COUNT} bahasa`, 'Paket Taksi, Restoran, dan Hiburan malam', 'Mode latihan: setengah kecepatan, ada waktu mengulang', 'Pilih orang lokalmu: lebih banyak suara, setiap paket baru'],
     trip: { name: 'Pas Perjalanan', price: 'US$2,99', per: '/ minggu', note: 'Pas untuk satu perjalanan' },
     year: { name: 'Tahunan', price: 'US$29,99', per: '/ tahun', note: 'Cuma US$0,58/minggu · gratis 3 hari' },
     life: { name: 'Seumur hidup', price: 'US$49,99', per: 'sekali bayar', note: 'Bayar sekali, punya selamanya' },

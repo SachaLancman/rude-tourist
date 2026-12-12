@@ -13,6 +13,8 @@ import {
 } from './phrases'
 import { SKINS, applySkin, loadSkin, type Skin } from './skins'
 import { playPhrase, stopSpeaking } from './speech'
+import { VOICES, defaultVoice, voiceFor, type Voice as Speaker } from './voices'
+import { Face } from './Face'
 import './App.css'
 
 // Small tilts so board tiles sit like stickers slapped on a suitcase, not a spreadsheet.
@@ -44,6 +46,8 @@ interface Settings {
   home: HomeLang
   target: Lang
   board: string[]
+  // Chosen speaker per target language (voices.ts key); missing means the default one.
+  voices?: Partial<Record<Lang, string>>
 }
 
 const STORAGE_KEY = 'phrase-board/v1'
@@ -96,6 +100,7 @@ const UI = {
     stop: 'Stop',
     soundsLike: 'Sounds like',
     noVoice: 'No voice for this language on your device. Show the screen instead.',
+    whoSays: 'Who says it',
     change: 'Change',
     choose: 'Choose a language',
   },
@@ -126,6 +131,7 @@ const UI = {
     stop: 'Stop',
     soundsLike: 'Se prononce',
     noVoice: "Pas de voix pour cette langue sur ton appareil. Montre l'écran à la place.",
+    whoSays: 'Qui le dit',
     change: 'Changer',
     choose: 'Choisis une langue',
   },
@@ -156,6 +162,7 @@ const UI = {
     stop: 'Parar',
     soundsLike: 'Suena como',
     noVoice: 'No hay voz para este idioma en tu dispositivo. Enseña la pantalla.',
+    whoSays: 'Quién lo dice',
     change: 'Cambiar',
     choose: 'Elige un idioma',
   },
@@ -186,6 +193,7 @@ const UI = {
     stop: 'Stopp',
     soundsLike: 'Klingt wie',
     noVoice: 'Keine Stimme für diese Sprache auf deinem Gerät. Zeig einfach den Bildschirm.',
+    whoSays: 'Wer sagt es',
     change: 'Ändern',
     choose: 'Sprache wählen',
   },
@@ -216,6 +224,7 @@ const UI = {
     stop: 'Stop',
     soundsLike: 'Si pronuncia',
     noVoice: 'Nessuna voce per questa lingua sul tuo dispositivo. Mostra lo schermo.',
+    whoSays: 'Chi lo dice',
     change: 'Cambia',
     choose: 'Scegli una lingua',
   },
@@ -246,6 +255,7 @@ const UI = {
     stop: 'Parar',
     soundsLike: 'Soa como',
     noVoice: 'Sem voz para este idioma no seu aparelho. Mostre a tela.',
+    whoSays: 'Quem fala',
     change: 'Mudar',
     choose: 'Escolha um idioma',
   },
@@ -276,6 +286,7 @@ const UI = {
     stop: 'Stop',
     soundsLike: 'Klinkt als',
     noVoice: 'Geen stem voor deze taal op je toestel. Laat het scherm zien.',
+    whoSays: 'Wie zegt het',
     change: 'Wijzigen',
     choose: 'Kies een taal',
   },
@@ -306,6 +317,7 @@ const UI = {
     stop: 'Stop',
     soundsLike: 'Wymowa',
     noVoice: 'Brak głosu dla tego języka na twoim urządzeniu. Pokaż ekran.',
+    whoSays: 'Kto to mówi',
     change: 'Zmień',
     choose: 'Wybierz język',
   },
@@ -336,6 +348,7 @@ const UI = {
     stop: 'Durdur',
     soundsLike: 'Okunuşu',
     noVoice: 'Cihazında bu dil için ses yok. Ekranı göster.',
+    whoSays: 'Kim söylesin',
     change: 'Değiştir',
     choose: 'Dil seç',
   },
@@ -366,6 +379,7 @@ const UI = {
     stop: 'Στοπ',
     soundsLike: 'Προφέρεται',
     noVoice: 'Η συσκευή σου δεν έχει φωνή για αυτή τη γλώσσα. Δείξε την οθόνη.',
+    whoSays: 'Ποιος το λέει',
     change: 'Αλλαγή',
     choose: 'Διάλεξε γλώσσα',
   },
@@ -396,6 +410,7 @@ const UI = {
     stop: '停止',
     soundsLike: '発音',
     noVoice: 'この端末にはこの言語の音声がありません。画面を見せてください。',
+    whoSays: '誰が言う？',
     change: '変更',
     choose: '言語を選ぶ',
   },
@@ -426,6 +441,7 @@ const UI = {
     stop: '停止',
     soundsLike: '读音',
     noVoice: '你的设备没有这种语言的语音。直接给对方看屏幕吧。',
+    whoSays: '谁来说',
     change: '更改',
     choose: '选择语言',
   },
@@ -456,6 +472,7 @@ const UI = {
     stop: '정지',
     soundsLike: '발음',
     noVoice: '기기에 이 언어 음성이 없어요. 화면을 보여 주세요.',
+    whoSays: '누가 말할까요',
     change: '변경',
     choose: '언어 선택',
   },
@@ -486,6 +503,7 @@ const UI = {
     stop: 'หยุด',
     soundsLike: 'อ่านว่า',
     noVoice: 'เครื่องของคุณไม่มีเสียงสำหรับภาษานี้ ให้ดูหน้าจอแทน',
+    whoSays: 'ใครพูด',
     change: 'เปลี่ยน',
     choose: 'เลือกภาษา',
   },
@@ -516,6 +534,7 @@ const UI = {
     stop: 'Stop',
     soundsLike: 'Dibaca',
     noVoice: 'Perangkatmu tidak punya suara untuk bahasa ini. Tunjukkan layarnya.',
+    whoSays: 'Siapa yang bilang',
     change: 'Ganti',
     choose: 'Pilih bahasa',
   },
@@ -630,6 +649,7 @@ export default function App() {
           phrase={layer.phrase}
           settings={settings}
           onLocked={showPaywall}
+          onVoice={(key) => setSettings((s) => s && { ...s, voices: { ...s.voices, [s.target]: key } })}
           onClose={() => {
             stopSpeaking()
             setLayer(null)
@@ -887,14 +907,17 @@ type Voice =
   | { kind: 'speaking' }
   | { kind: 'drill'; round: number; phase: 'listen' | 'you' }
 
-function PhraseCard({ phrase, settings, onLocked, onClose }: {
+function PhraseCard({ phrase, settings, onLocked, onVoice, onClose }: {
   phrase: Phrase
   settings: Settings
   onLocked: () => void
+  onVoice: (key: string) => void
   onClose: () => void
 }) {
   const t = UI[settings.home]
   const target = settings.target
+  // A free user only ever hears the default speaker, whatever was saved.
+  const speaker = IS_PRO ? voiceFor(target, settings.voices?.[target]) : defaultVoice(target)
   const [voice, setVoice] = useState<Voice>({ kind: 'idle' })
   const [silent, setSilent] = useState(false)
   const gap = useRef<number | undefined>(undefined)
@@ -914,7 +937,7 @@ function PhraseCard({ phrase, settings, onLocked, onClose }: {
   const drillRound = (round: number) => {
     setVoice({ kind: 'drill', round, phase: 'listen' })
     const started = performance.now()
-    playPhrase(phrase, target, PRACTICE_RATE, () => {
+    playPhrase(phrase, target, speaker, PRACTICE_RATE, () => {
       setVoice({ kind: 'drill', round, phase: 'you' })
       yourTurn()
       // Give the learner as long as the slow clip took, plus a breath.
@@ -944,15 +967,27 @@ function PhraseCard({ phrase, settings, onLocked, onClose }: {
 
   useEffect(() => () => window.clearTimeout(gap.current), [])
 
-  const play = (rate = 1) => {
+  const play = (rate = 1, who: Speaker = speaker) => {
     halt()
     setVoice({ kind: 'speaking' })
-    playPhrase(phrase, target, rate, () => setVoice({ kind: 'idle' })).then((ok) => {
+    playPhrase(phrase, target, who, rate, () => setVoice({ kind: 'idle' })).then((ok) => {
       setSilent(!ok)
       if (!ok) setVoice({ kind: 'idle' })
     })
   }
   const words = phrase.text[target].split(' ')
+
+  // Tapping a face switches speaker and says the phrase again in that voice.
+  const pickSpeaker = (v: Speaker) => {
+    if (v !== defaultVoice(target) && !IS_PRO) {
+      nope()
+      halt()
+      return onLocked()
+    }
+    tap()
+    onVoice(v.key)
+    play(1, v)
+  }
 
   // Speak as soon as the card opens.
   useEffect(() => {
@@ -989,6 +1024,28 @@ function PhraseCard({ phrase, settings, onLocked, onClose }: {
           </div>
         )}
         {silent && <p className="warn">{t.noVoice}</p>}
+        {VOICES[target].length > 1 && (
+          <div className="speakers" role="radiogroup" aria-label={t.whoSays}>
+            <span className="label">{t.whoSays}</span>
+            {VOICES[target].map((v) => {
+              const on = v === speaker
+              const locked = !IS_PRO && v !== defaultVoice(target)
+              return (
+                <button
+                  key={v.key}
+                  className={`speaker${on ? ' on' : ''}${on && speaking ? ' talking' : ''}`}
+                  role="radio"
+                  aria-checked={on}
+                  onClick={() => pickSpeaker(v)}
+                >
+                  <Face lang={target} voice={v} size={40} />
+                  <span className="speaker-name">{v.name}</span>
+                  {locked && <span className="pro-chip">Pro</span>}
+                </button>
+              )
+            })}
+          </div>
+        )}
         <div className="card-actions">
           <button className={`primary say${speaking ? ' speaking' : ''}`} onClick={() => { tap(); play() }}>
             <span className="bars" aria-hidden="true"><i /><i /><i /><i /></span>

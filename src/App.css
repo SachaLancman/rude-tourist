@@ -618,6 +618,43 @@ h2 {
 .label { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
 .pron { font-size: 20px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; }
 .warn { margin: 0; font-size: 14px; color: var(--terracotta); }
+/* Who says it: the language's locals, as faces. Tap one to hear the phrase in that voice. */
+.speakers { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.speakers .label { flex-basis: 100%; }
+.speaker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 12px 3px 3px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  transition: transform 0.2s var(--spring), border-color 0.15s;
+}
+.speaker:active { transform: scale(0.95); }
+.speaker.on { border-color: var(--hard); color: var(--ink); background: var(--paper-2); }
+.speaker .face { width: 40px; height: 40px; }
+.speaker .pro-chip { position: absolute; top: -8px; right: -6px; margin: 0; font-size: 9px; padding: 0 5px; }
+.speaker.talking .face { animation: face-talk 0.28s ease-in-out infinite alternate; }
+.face {
+  display: block;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--butter);
+  border: 1.5px solid var(--hard);
+}
+.face-initial {
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--tile-ink);
+}
+@keyframes face-talk { to { transform: rotate(-6deg) scale(1.06); } }
 .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .card-actions button { white-space: nowrap; padding-inline: 12px; }
 

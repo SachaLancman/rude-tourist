@@ -1,4 +1,5 @@
 import { LANGS, type Lang, type Phrase } from './phrases'
+import { clipPath, defaultVoice, type Voice } from './voices'
 
 let current: HTMLAudioElement | null = null
 let currentUtterance: SpeechSynthesisUtterance | null = null
@@ -28,25 +29,35 @@ function speakWithDevice(text: string, lang: Lang, rate: number, onEnd?: () => v
   return true
 }
 
-// Plays the recorded clip (public/audio/<lang>/<id>.mp3, made by scripts/generate-audio.ts).
+// Plays the recorded clip of this speaker (paths in voices.ts, made by scripts/generate-audio.ts).
+// A speaker whose clip is missing falls back to the default speaker, then to the device voice.
 // Resolves false when nothing could be played. onEnd fires when the speech finishes on its
 // own, not when a newer tap or stopSpeaking() interrupts it.
-export async function playPhrase(phrase: Phrase, lang: Lang, rate = 1, onEnd?: () => void): Promise<boolean> {
+export async function playPhrase(
+  phrase: Phrase,
+  lang: Lang,
+  voice: Voice = defaultVoice(lang),
+  rate = 1,
+  onEnd?: () => void,
+): Promise<boolean> {
   stopSpeaking()
-  const audio = new Audio(`${import.meta.env.BASE_URL}audio/${lang}/${phrase.id}.mp3`)
-  audio.playbackRate = rate
-  audio.preservesPitch = true
-  audio.onended = () => onEnd?.()
-  current = audio
-  try {
-    await audio.play()
-    return true
-  } catch {
-    audio.onended = null
-    if (current !== audio) return true // replaced by a newer tap
-    current = null
-    return speakWithDevice(phrase.text[lang], lang, rate, onEnd)
+  const speakers = voice === defaultVoice(lang) ? [voice] : [voice, defaultVoice(lang)]
+  for (const v of speakers) {
+    const audio = new Audio(`${import.meta.env.BASE_URL}audio/${clipPath(lang, v, phrase.id)}`)
+    audio.playbackRate = rate
+    audio.preservesPitch = true
+    audio.onended = () => onEnd?.()
+    current = audio
+    try {
+      await audio.play()
+      return true
+    } catch {
+      audio.onended = null
+      if (current !== audio) return true // replaced by a newer tap
+      current = null
+    }
   }
+  return speakWithDevice(phrase.text[lang], lang, rate, onEnd)
 }
 
 export function stopSpeaking() {

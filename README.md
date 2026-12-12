@@ -24,9 +24,16 @@ Each phrase has a recorded clip in `public/audio/<lang>/<phraseId>.mp3`, generat
 ELEVENLABS_API_KEY=... npx tsx scripts/generate-audio.ts
 ```
 
-It only generates missing clips; add `--native` to use the native speaker picked for each language (`NATIVE_VOICES`), and `--force` to redo existing clips. Pass language codes to limit a run, e.g. `fr es`.
+It only generates missing clips; add `--native` to use each language's own speakers, `--voice b` (or `all`) to record a speaker other than the default, `--force` to redo existing clips and `--dry` to only count characters. Pass language codes to limit a run, e.g. `fr es`.
 
-All 944 clips (59 phrases × 16 languages) were recorded on 2026-12-12 on the paid ElevenLabs Starter plan (commercial use allowed), with `eleven_v4_turbo` and one native male voice per language. English uses George.
+## Voices
+
+Each language has a cast of locals in `src/voices.ts`: an ElevenLabs voice-library id, a name and a caricature brief. The first is the free default; the others are Pro. On the phrase card, "Who says it" shows their faces; tapping one switches voice and replays the phrase. The choice is saved per language.
+
+- Clips: `public/audio/<lang>/<id>.mp3` for the default speaker, `public/audio/<lang>/<key>/<id>.mp3` for the others. A missing clip falls back to the default speaker, then to the device voice.
+- Faces: `public/voices/<lang>-<key>.webp` (144px), shrunk from the 1K renders in `../voices/`, drawn with `node ../voices/make.mjs` (Kie GPT Image 2, about $0.03 each). A missing face shows the speaker's initial.
+
+Recorded 2026-12-12 on the paid ElevenLabs Starter plan with `eleven_v4_turbo`: the default (male) voice for all 944 clips, and a second (female) voice for 937. The 7 missing Indonesian clips (`id/b`) ran out of monthly credits; run `--native --voice b id` after the reset.
 
 ## Mascot
 
