@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react'
-import { punch } from './haptics'
+import { useEffect, useRef, useState } from 'react'
+import { createGusBody } from './gusBody'
+import { punch, tap } from './haptics'
 
 // Gus, the app's mascot: a cheeky pigeon tourist (3D renders in public/mascot, made with
 // Kie GPT Image 2; sources and prompts in ../mascot). One picture per pose.
@@ -25,9 +26,11 @@ const calm = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-red
 const QUIRK_MS = 1500
 const POKE_MS = 1000
 
-// Gus is never quite still: the wrapper (.gus-life) bobs, sways and hops on a loop, while the
-// picture inside pops in on every change of pose. `quirks` are poses he slips into now and
-// then while resting; tapping him (unless `pokeable` is false) makes him squawk and jump.
+// Three layers: .gus-life places him and draws his ground shadow; .gus-body is moved every
+// frame by a spring simulation (gusBody.ts: idle hops, leaning toward your finger, drag and
+// fling, poke); the picture inside pops in on every change of pose. `quirks` are poses he
+// slips into now and then while resting. Tapping him (unless `pokeable` is false) makes him
+// squawk and leap; dragging him makes him panic.
 export function Gus({ pose, height, className = '', quirks, pokeable = true }: {
   pose: Pose
   height: number
@@ -38,10 +41,33 @@ export function Gus({ pose, height, className = '', quirks, pokeable = true }: {
   const [quirk, setQuirk] = useState<Pose | null>(null)
   const [pokes, setPokes] = useState(0)
   const [poked, setPoked] = useState(false)
+  const [held, setHeld] = useState(false)
   const pokeTimer = useRef<number | undefined>(undefined)
-  // Each Gus starts his loop at a different point, so two on screen never move in lockstep.
-  const [delay] = useState(() => `${-(Math.random() * 6).toFixed(2)}s`)
+  const wrapRef = useRef<HTMLSpanElement>(null)
+  const bodyRef = useRef<HTMLSpanElement>(null)
   const quirkKey = quirks?.join() ?? ''
+
+  const onPoke = useRef(() => {})
+  onPoke.current = () => {
+    punch()
+    setPokes((n) => n + 1)
+    setPoked(true)
+    window.clearTimeout(pokeTimer.current)
+    pokeTimer.current = window.setTimeout(() => setPoked(false), POKE_MS)
+  }
+
+  useEffect(() => {
+    if (calm() || !wrapRef.current || !bodyRef.current) return
+    const b = createGusBody(wrapRef.current, bodyRef.current, {
+      interactive: pokeable,
+      onPoke: () => onPoke.current(),
+      onDrag: (on) => {
+        setHeld(on)
+        if (on) tap()
+      },
+    })
+    return () => b.destroy()
+  }, [pokeable])
 
   useEffect(() => {
     setQuirk(null)
@@ -63,24 +89,11 @@ export function Gus({ pose, height, className = '', quirks, pokeable = true }: {
 
   useEffect(() => () => window.clearTimeout(pokeTimer.current), [])
 
-  const poke = (e: MouseEvent) => {
-    e.stopPropagation() // on the phrase card, a tap on Gus must not close the card
-    punch()
-    setPokes((n) => n + 1)
-    setPoked(true)
-    window.clearTimeout(pokeTimer.current)
-    pokeTimer.current = window.setTimeout(() => setPoked(false), POKE_MS)
-  }
-
-  const shown: Pose = poked ? 'shout' : quirk ?? pose
+  const shown: Pose = held ? 'shocked' : poked ? 'shout' : quirk ?? pose
 
   return (
-    <span
-      className={`gus-life${pokeable ? ' pokeable' : ''} ${className}`}
-      style={{ '--gus-delay': delay } as CSSProperties}
-      onClick={pokeable ? poke : undefined}
-      aria-hidden="true"
-    >
+    <span ref={wrapRef} className={`gus-life${pokeable ? ' pokeable' : ''} ${className}`} aria-hidden="true">
+      <span ref={bodyRef} className="gus-body">
       <img
         // A new key per pose (and per poke) replays the pop-in, so every change reads as a reaction.
         key={`${shown}-${poked ? pokes : 0}`}
@@ -92,6 +105,7 @@ export function Gus({ pose, height, className = '', quirks, pokeable = true }: {
         draggable={false}
         decoding="async"
       />
+      </span>
     </span>
   )
 }
