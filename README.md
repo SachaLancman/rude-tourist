@@ -24,6 +24,10 @@ Each phrase has a recorded clip in `public/audio/<lang>/<phraseId>.mp3`, generat
 ELEVENLABS_API_KEY=... npx tsx scripts/generate-audio.ts
 ```
 
-It only generates missing clips. `--native --force` regenerates everything with a native speaker per language (needs a paid ElevenLabs plan).
+It only generates missing clips; add `--native` to use the native speaker picked for each language (`NATIVE_VOICES`), and `--force` to redo existing clips. Pass language codes to limit a run, e.g. `fr es`.
 
-The current clips were made on the ElevenLabs free plan, which does not allow commercial use. Regenerate them on a paid plan before release.
+All 944 clips (59 phrases × 16 languages) were recorded on 2026-12-12 on the paid ElevenLabs Starter plan (commercial use allowed), with `eleven_v4_turbo` and one native male voice per language. English uses George.
+
+## Mascot
+
+Gus, a cheeky pigeon tourist, lives in `public/mascot/<pose>.webp` (idle, wave, shout, smug, shocked) and is drawn by `src/Mascot.tsx`. The full-size renders and the prompts that made them (Kie GPT Image 2, image-to-image from `base.png` for the poses) are in `../mascot/`.

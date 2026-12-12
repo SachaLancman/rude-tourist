@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { Logo } from './Logo'
+import { Gus } from './Mascot'
 import { PHRASE_BY_ID, type Lang } from './phrases'
 
-// Insults in every language slap onto the screen like luggage stickers around the logo.
+// Insults in every language slap onto the screen like luggage stickers around Gus.
 const STICKERS: { lang: Lang; id: string; top: number; left: number; tilt: number }[] = [
   { lang: 'es', id: 'shut-up', top: 7, left: 4, tilt: -8 },
   { lang: 'ja', id: 'shut-up', top: 12, left: 60, tilt: 6 },
@@ -60,7 +60,7 @@ export function Intro({ tagline, onDone }: { tagline: string; onDone: () => void
         </span>
       ))}
       <div className="intro-center">
-        <Logo size={164} animate />
+        <Gus pose="wave" height={210} className="gus-intro" />
         <h1 className="intro-title">
           <span className="w1">Rude</span> <em className="w2">tourist.</em>
         </h1>

@@ -6,15 +6,15 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { LANGS, PHRASES, type Lang } from '../src/phrases'
 
-const MODEL = 'eleven_v4'
-const CONCURRENCY = 2 // free tier allows 2 parallel requests
+// v4 turbo costs half the credits of v4 (0.5 per character) and sounds close for short lines.
+const MODEL = 'eleven_v4_turbo'
+const CONCURRENCY = 3 // Starter plan allows 3 parallel requests
 
 // Built-in voice: works on the free plan. The model speaks each language through it.
 const BUILTIN = { id: 'JBFqnCBsd6RMkjVDRZzb', name: 'George' }
 
 // One native speaker per language from the ElevenLabs voice library. Needs a paid plan
 // (free accounts cannot use library voices via the API). Use with --native --force.
-// Languages added after the voice survey have no picked voice yet and use the built-in one.
 const NATIVE_VOICES: Partial<Record<Lang, { id: string; name: string }>> = {
   en: { id: 'JBFqnCBsd6RMkjVDRZzb', name: 'George' },
   fr: { id: 'AfbuxQ9DVtS4azaxN1W7', name: 'Léo' },
@@ -27,6 +27,11 @@ const NATIVE_VOICES: Partial<Record<Lang, { id: string; name: string }>> = {
   el: { id: '5DAtyqt3LGjv9jkjNVFd', name: 'Eugene' },
   tr: { id: '7VqWGAWwo2HMrylfKrcm', name: 'Fatih' },
   pl: { id: 'o2xdfKUpc1Bwq7RchZuW', name: 'Piotr' },
+  'pt-pt': { id: 'RROBrqjHiRb8zmRgGV11', name: 'Dinis' }, // Portugal accent
+  zh: { id: 'MI36FIkp9wRP7cpWKPTl', name: 'Evan Zhao' }, // Beijing Mandarin
+  ko: { id: 'm3gJBS8OofDJfycyA2Ip', name: 'Taehyung' },
+  th: { id: 'uI1epevl1X6hqrxEciKt', name: 'Kirin' },
+  id: { id: 'plgKUYgnlZ1DCNh54DwJ', name: 'Dakocan' },
 }
 
 const key = process.env.ELEVENLABS_API_KEY

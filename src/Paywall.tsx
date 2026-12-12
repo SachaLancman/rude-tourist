@@ -1,7 +1,7 @@
 import { useState, type CSSProperties } from 'react'
 import { tap, tick } from './haptics'
 import { useEscapeLayer } from './layers'
-import { Logo } from './Logo'
+import { Gus } from './Mascot'
 import { LANGS, PHRASES, type HomeLang } from './phrases'
 import type { Plan } from './pro'
 
@@ -264,7 +264,7 @@ export function Paywall({ home, onClose }: { home: HomeLang; onClose: () => void
     <div className="paywall" role="dialog" aria-modal="true" aria-label={t.headline}>
       <button className="close" onClick={onClose} aria-label={t.close}>×</button>
       <div className="pw-inner">
-        <div className="pw-logo"><Logo size={84} /></div>
+        <div className="pw-logo"><Gus pose="smug" height={124} /></div>
         <h1 className="pw-title">{t.headline}</h1>
         <p className="pw-sub">{t.sub}</p>
 

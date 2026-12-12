@@ -4,7 +4,7 @@ import { nope, punch, tap, thump, tick, yourTurn } from './haptics'
 import { Intro } from './Intro'
 import { useEscapeLayer } from './layers'
 import { LangSelect } from './LangSelect'
-import { Logo } from './Logo'
+import { Gus, preloadGus, type Pose } from './Mascot'
 import { Paywall } from './Paywall'
 import { IS_PRO, isLocked, markPaywallSeen, paywallSeenThisOpen } from './pro'
 import {
@@ -552,6 +552,7 @@ export default function App() {
   }, [settings])
 
   useEffect(() => applySkin(skin), [skin])
+  useEffect(preloadGus, [])
 
   useEffect(() => {
     if (paywall) markPaywallSeen()
@@ -731,7 +732,7 @@ function Setup({ initial, skin, onSkin, onDone }: {
     <div className="app setup">
       <div className="masthead">
         <div className="logo">
-          <Logo size={112} plate />
+          <Gus pose="idle" height={150} className="gus-breathe" />
         </div>
         <p className="eyebrow">Phrasebook · Nº 1</p>
         <h1>Rude <em>tourist.</em></h1>
@@ -774,7 +775,7 @@ function Setup({ initial, skin, onSkin, onDone }: {
         {t.start}
       </button>
 
-      {/* Required while the clips come from the ElevenLabs free plan. */}
+      {/* Not required on the paid ElevenLabs plan, kept as a thank-you. */}
       <p className="credit">
         Voices by <a href="https://elevenlabs.io" target="_blank" rel="noreferrer">ElevenLabs</a>
       </p>
@@ -789,6 +790,7 @@ function Board({ settings, onOpen, onLibrary }: { settings: Settings; onOpen: (p
   if (phrases.length === 0) {
     return (
       <div className="empty">
+        <Gus pose="shocked" height={150} />
         <p>{t.empty}</p>
         <button className="primary" onClick={onLibrary}>{t.library}</button>
       </div>
@@ -899,6 +901,8 @@ function PhraseCard({ phrase, settings, onLocked, onClose }: {
   const pron = pronFor(phrase, target, settings.home)
   const drill = voice.kind === 'drill' ? voice : null
   const speaking = voice.kind === 'speaking' || drill?.phase === 'listen'
+  // Gus acts the phrase out: yells insults, chats the rest, gasps when the device can't talk.
+  const gus: Pose = silent ? 'shocked' : speaking ? (phrase.cat === 'insult' ? 'shout' : 'wave') : 'idle'
 
   // Every new action starts from here: it cancels whatever was playing or waiting.
   const halt = () => {
@@ -968,6 +972,7 @@ function PhraseCard({ phrase, settings, onLocked, onClose }: {
             </span>
           ))}
         </div>
+        <Gus pose={gus} height={112} className="gus-card" />
         <button className="close" onClick={onClose} aria-label="Close">×</button>
         <p className="card-home"><Flag lang={settings.home} size={18} /> {phrase.text[settings.home]}</p>
         <p className="card-target" lang={LANGS[target].locale} aria-label={phrase.text[target]}>
