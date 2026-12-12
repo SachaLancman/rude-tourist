@@ -38,3 +38,7 @@ Recorded 2026-12-12 on the paid ElevenLabs Starter plan with `eleven_v4_turbo`: 
 ## Mascot
 
 Gus, a cheeky pigeon tourist, lives in `public/mascot/<pose>.webp` (idle, wave, shout, smug, shocked) and is drawn by `src/Mascot.tsx`. The full-size renders and the prompts that made them (Kie GPT Image 2, image-to-image from `base.png` for the poses) are in `../mascot/`.
+
+## Deploy
+
+`npm run deploy` builds and publishes `dist` to the `gh-pages` branch (GitHub Pages). It only clears old `assets/**` bundles before copying: removing everything makes the `git rm` command line too long for Windows now that there are ~1,900 audio clips. A clip or face deleted from `public/` therefore stays on the live site until removed from the `gh-pages` branch by hand.
